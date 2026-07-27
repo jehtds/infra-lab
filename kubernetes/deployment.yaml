@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-deployment
+  namespace: infra-lab
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: infra-lab-app
+  template:
+    metadata:
+      labels:
+        app: infra-lab-app
+    spec:
+      containers:
+        - name: app
+          image: infra-lab-app:latest
+          ports:
+            - containerPort: 3000
